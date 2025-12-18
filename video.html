@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #111;
+            color: #fff;
+            font-family: sans-serif;
+            margin: 0;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 255, 200, 0.2);
+            border: 1px solid #333;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        /* Tạo nút play đẹp mắt đè lên video */
+        .custom-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 64, 129, 0.9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 0 0 0 rgba(255, 64, 129, 0.7);
+            animation: pulse-red 2s infinite;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+
+        /* Tam giác nút play */
+        .custom-play-btn::after {
+            content: '';
+            width: 0; 
+            height: 0; 
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-left: 25px solid white;
+            margin-left: 5px;
+        }
+
+        .custom-play-btn:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: #ff4081;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 64, 129, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 64, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 64, 129, 0); }
+        }
+
+        .back-btn { margin-top: 30px; color: #aaa; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="video-wrapper" id="videoContainer">
+        <video id="myVideo" poster="https://6.soompi.io/wp-content/uploads/image/aa9fd4dbc8b04f4db4eb0767b0d26d94.jpeg?s=900x600&e=t">
+            <source src="file:///C:/Users/Admin/Downloads/BTS%20(%EB%B0%A9%ED%83%84%EC%86%8C%EB%85%84%EB%8B%A8)%20'%EC%9E%91%EC%9D%80%20%EA%B2%83%EB%93%A4%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EC%8B%9C%20(Boy%20With%20Luv)%20(feat.%20Halsey)'%20Official%20MV%20-%20HYBE%20LABELS%20(720p,%20h264).mp4" type="video/mp4">
+            Trình duyệt của bạn không hỗ trợ video.
+        </video>
+        
+        <div class="custom-play-btn" onclick="playVideo()"></div>
+    </div>
+
+    <a href="index.html" class="back-btn">← Quay lại trang chủ</a>
+
+    <script>
+        function playVideo() {
+            var video = document.getElementById("myVideo");
+            var btn = document.querySelector(".custom-play-btn");
+            
+            video.play();
+            video.controls = true; // Hiện thanh điều khiển gốc khi bắt đầu xem
+            btn.style.display = "none"; // Ẩn nút play to đi
+        }
+    </script>
+</body>
+</html>

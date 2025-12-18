@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Ảnh </title>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            /* Màu nền Galaxy */
+            background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 { text-align: center; padding: 20px; text-shadow: 0 0 10px purple; }
+
+        .gallery-container {
+            width: 90%;
+            max-width: 1000px;
+            /* Chia khung 4 đều nhau (2 cột) */
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.3);
+        }
+
+        .img-box {
+            overflow: hidden;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            aspect-ratio: 16/9; /* Giữ tỉ lệ khung hình */
+            position: relative;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ảnh tự cắt để vừa khung */
+            transition: transform 0.5s ease;
+        }
+
+        /* Hiệu ứng zoom khi di chuột */
+        .img-box:hover img {
+            transform: scale(1.1);
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            color: #ccc;
+            text-decoration: none;
+            border-bottom: 1px solid #ccc;
+        }
+
+        /* Responsive: Trên màn hình điện thoại nhỏ thì chuyển thành 1 cột */
+        @media (max-width: 600px) {
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>BANGTAN SONYEONDAN</h2>
+
+    <div class="gallery-container">
+        <div class="img-box"><img src="https://vietnamese.korea.net/upload/fileShare/2022/03/usr_1647326635899.jpg" alt="Ảnh 1"></div>
+        <div class="img-box"><img src="https://cdn.giaoducthoidai.vn/images/3a87d1fab4aacaa98f0ac1954133c757c09a2dc8c763fa0863ea6de47787f76aba13d54942d5322bb31a6e82643e48b5/bts-cv.jpg" alt="Ảnh 2"></div>
+        <div class="img-box"><img src="https://media-cdn-v2.laodong.vn/Storage/NewsPortal/2023/3/10/1156193/BTS-2.jpg" alt="Ảnh 3"></div>
+        <div class="img-box"><img src="https://cdn2.tuoitre.vn/thumb_w/480/471584752817336320/2025/6/19/48892263412714596010047553751932273032751506n-17503488265201951468523.jpg" alt="Ảnh 4"></div>
+    </div>
+
+    <a href="index.html" class="back-btn">← Quay lại trang chủ</a>
+
+</body>
+</html>

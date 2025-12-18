@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Âm Thanh</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to bottom, #200122, #6f0000);
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .music-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 300px;
+        }
+
+        /* Hiệu ứng sóng nhạc giả lập */
+        .visualizer {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 60px;
+            gap: 5px;
+            margin-bottom: 30px;
+        }
+
+        .bar {
+            width: 10px;
+            background: #fff;
+            animation: bounce 1s infinite ease-in-out;
+            border-radius: 5px;
+        }
+
+        .bar:nth-child(1) { height: 20px; animation-delay: 0.1s; }
+        .bar:nth-child(2) { height: 40px; animation-delay: 0.3s; }
+        .bar:nth-child(3) { height: 50px; animation-delay: 0.5s; background: #ff4b1f; }
+        .bar:nth-child(4) { height: 35px; animation-delay: 0.2s; }
+        .bar:nth-child(5) { height: 25px; animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.5); }
+        }
+
+        audio {
+            width: 100%;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        h2 { margin: 0 0 10px 0; letter-spacing: 2px; }
+        p { color: #ff9a9e; margin-bottom: 20px; font-size: 0.9rem; }
+        
+        .back-btn { margin-top: 30px; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="music-card">
+        <div class="visualizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <h2>BTS CHILL</h2>
+        <p>Thư giãn tâm hồn</p>
+
+        <audio controls>
+           <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            Trình duyệt không hỗ trợ phát nhạc.
+        </audio>
+    </div>
+
+    <a href="index.html" class="back-btn">← Quay lại trang chủ</a>
+
+</body>
+</html>
